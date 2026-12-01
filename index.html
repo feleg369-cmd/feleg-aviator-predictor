@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>FELEG AVIATOR PREDICTOR</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#06101f;--panel:#0c1d33;--panel2:#102641;--line:#1d3c5c;--blue:#39a9ff;--cyan:#73d8ff;--text:#eef7ff;--muted:#9bb3ca;--red:#ff5d72;--green:#47d7a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#102c4c 0,#06101f 55%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:1000px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#1479d0,#54d2ff);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 28px #1687d455}
+h1{font-size:clamp(19px,4vw,27px);letter-spacing:.5px;margin:0}.sub{color:var(--muted);font-size:12px;letter-spacing:1.5px;margin-top:3px}
+.pill{border:1px solid #24618a;color:var(--cyan);border-radius:99px;padding:6px 10px;font-size:11px;letter-spacing:1px}
+.hero{background:linear-gradient(120deg,#0d2b4a,#0b1b30 70%);border:1px solid #245078;border-radius:20px;padding:22px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"✈";position:absolute;right:25px;top:8px;font-size:90px;opacity:.08;transform:rotate(-12deg)}
+.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:2px}.hero h2{font-size:24px;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:620px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.card,.panel{background:linear-gradient(160deg,#102641,#0a192b);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.metric-label{color:var(--muted);font-size:12px}.metric{font-size:26px;font-weight:750;margin-top:5px;font-variant-numeric:tabular-nums}.metric small{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel h3{font-size:16px;margin:0 0 13px}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}
+input,textarea,select{width:100%;background:#061425;color:var(--text);border:1px solid #254663;border-radius:10px;padding:12px;font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #39a9ff20}
+textarea{min-height:82px;resize:vertical}
+button{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(100deg,#1688df,#38b8f4);color:#00172a;font-weight:750;cursor:pointer}
+button.secondary{background:#173652;color:var(--text);border:1px solid #2b5579}
+button.danger{background:#402033;color:#ffc4ce;border:1px solid #784052}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.status{margin-top:12px;padding:11px;border-radius:10px;background:#0a2a35;color:#a9f3d8;font-size:13px}
+.bars{display:flex;align-items:end;gap:5px;height:110px;padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.bar{flex:1;min-width:4px;background:linear-gradient(#52c7ff,#1475c7);border-radius:5px 5px 0 0;position:relative;min-height:3px}
+.bar.low{background:linear-gradient(#ff8999,#b63856)}
+.legend{display:flex;gap:14px;color:var(--muted);font-size:11px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #1a3550}th{color:var(--muted);font-weight:600}
+.tag{display:inline-block;border-radius:99px;padding:3px 8px;background:#153c5d;color:#8bd8ff;font-size:11px}.tag.low{background:#402333;color:#ffb4c0}.empty{color:var(--muted);font-size:13px;padding:18px 0}
+footer{text-align:center;color:#6f8ca7;font-size:11px;margin-top:20px;line-height:1.6}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{padding:18px}.metric{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">✈</div><div><h1>FELEG AVIATOR</h1><div class="sub">PREDICTOR · ANALYTICS</div></div></div>
+ <span class="pill">BETA 1.0</span>
+</header>
+<section class="hero">
+ <div class="eyebrow">BLUE EDITION / ADVANCED MODE</div>
+ <h2>Understand the history. Don't guess the future.</h2>
+ <p>Record previous crash multipliers and explore descriptive statistics, recent trends and historical frequencies in one private dashboard.</p>
+</section>
+<section class="grid">
+ <div class="card"><div class="metric-label">Rounds recorded</div><div class="metric" id="count">0</div></div>
+ <div class="card"><div class="metric-label">Mean multiplier</div><div class="metric" id="mean">—</div></div>
+ <div class="card"><div class="metric-label">Median multiplier</div><div class="metric" id="median">—</div></div>
+ <div class="card"><div class="metric-label">Highest recorded</div><div class="metric" id="high">—</div></div>
+</section>
+<div class="layout">
+ <section class="panel">
+  <h3>＋ Add round results</h3>
+  <label for="entry">Multipliers (comma, space or new line separated)</label>
+  <textarea id="entry" placeholder="1.24, 2.10, 1.05, 4.80"></textarea>
+  <div class="actions"><button id="add">Add results</button><button class="secondary" id="sample">Load demo data</button></div>
+  <div id="message" class="status" hidden></div>
+  <p class="note">Enter only results you observed. Values must be 1.00x or higher. Data stays in this browser on this device.</p>
+  <label for="target">Historical threshold to analyze</label>
+  <select id="target"><option value="1.5">1.50x</option><option value="2" selected>2.00x</option><option value="5">5.00x</option><option value="10">10.00x</option></select>
+  <div id="threshold" class="status">Add results to see the historical frequency above the selected threshold.</div>
+ </section>
+ <section class="panel">
+  <h3>Recent rounds</h3><div id="chart" class="bars"></div>
+  <div class="legend"><span>● Below 2.00x</span><span>● 2.00x or above</span></div>
+  <p class="note">Chart shows up to the latest 30 recorded rounds. It is a history view, not a forecast.</p>
+  <h3 style="margin-top:20px">Distribution</h3><div id="distribution" class="note">No data yet.</div>
+ </section>
+</div>
+<section class="panel" style="margin-top:14px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Round history</h3><div class="actions" style="margin:0"><button class="secondary" id="export">Export CSV</button><button class="danger" id="clear">Clear all</button></div></div>
+ <div id="history"><div class="empty">No rounds recorded yet. Add your observed results above.</div></div>
+</section>
+<footer>FELEG AVIATOR PREDICTOR · Educational statistics only.<br>Crash-game outcomes are uncertain. Past rounds do not predict future rounds. No hack, guaranteed predictor or betting signal is provided.</footer>
+</div>
+<script>
+const KEY='feleg_aviator_rounds_v1'; let rounds=[];
+try{rounds=JSON.parse(localStorage.getItem(KEY)||'[]').filter(x=>Number.isFinite(x)&&x>=1)}catch(e){rounds=[]}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(rounds))}
+function fmt(n){return n.toFixed(2)+'x'}
+function median(a){const s=[...a].sort((x,y)=>x-y),m=Math.floor(s.length/2);return s.length?(s.length%2?s[m]:(s[m-1]+s[m])/2):0}
+function render(){
+ const n=rounds.length, sum=rounds.reduce((a,b)=>a+b,0), mean=n?sum/n:0, high=n?Math.max(...rounds):0;
+ $('count').textContent=n; $('mean').textContent=n?fmt(mean):'—'; $('median').textContent=n?fmt(median(rounds)):'—'; $('high').textContent=n?fmt(high):'—';
+ const t=Number($('target').value), above=rounds.filter(x=>x>=t).length;
+ $('threshold').textContent=n?`${above} of ${n} recorded rounds (${(above/n*100).toFixed(1)}%) were at or above ${fmt(t)}. This is a historical proportion, not the probability of the next round.`:'Add results to see historical frequency.';
+ const recent=rounds.slice(-30); $('chart').innerHTML=recent.length?recent.map(x=>`<div class="bar ${x<2?'low':''}" title="${fmt(x)}" style="height:${Math.max(4,Math.min(100,Math.log2(x+1)/Math.log2(Math.max(2,high+1))*100))}%"></div>`).join(''):'<div class="empty">No chart data yet.</div>';
+ const bins=[['1.00–1.99x',x=>x<2],['2.00–4.99x',x=>x>=2&&x<5],['5.00–9.99x',x=>x>=5&&x<10],['10.00x+',x=>x>=10]];
+ $('distribution').innerHTML=n?bins.map(([name,fn])=>{let c=rounds.filter(fn).length;return `<div style="display:flex;justify-content:space-between;margin:7px 0"><span>${name}</span><b>${c} (${(c/n*100).toFixed(1)}%)</b></div>`}).join(''):'No data yet.';
+ $('history').innerHTML=n?`<table><thead><tr><th>#</th><th>Multiplier</th><th>Group</th></tr></thead><tbody>${rounds.slice().reverse().slice(0,100).map((x,i)=>`<tr><td>${n-i}</td><td><b>${fmt(x)}</b></td><td><span class="tag ${x<2?'low':''}">${x<2?'Below 2x':x<5?'2–4.99x':x<10?'5–9.99x':'10x+'}</span></td></tr>`).join('')}</tbody></table>${n>100?'<p class="note">Showing latest 100 rounds. CSV export includes all recorded rounds.</p>':''}`:'<div class="empty">No rounds recorded yet. Add your observed results above.</div>';
+}
+function message(s){$('message').hidden=false;$('message').textContent=s}
+$('add').onclick=()=>{const raw=$('entry').value.trim();if(!raw){message('Enter one or more multipliers first.');return}
+ const parts=raw.split(/[,\s;]+/).filter(Boolean), vals=parts.map(x=>Number(x.toLowerCase().replace(/x$/,'')));
+ if(vals.some(x=>!Number.isFinite(x)||x<1)){message('Some entries are invalid. Use numbers such as 1.25 or 3.40.');return}
+ rounds.push(...vals);save();render();$('entry').value='';message(`${vals.length} result(s) added to your history.`)};
+$('sample').onclick=()=>{rounds=[1.12,2.4,1.05,3.2,1.7,5.6,1.3,2.1,1.01,4.2,1.45,7.8,2.6,1.18,3.5];save();render();message('Demo data loaded. Replace it with your own observed results when ready.')};
+$('target').onchange=render;
+$('clear').onclick=()=>{if(confirm('Delete all saved round history from this browser?')){rounds=[];save();render();message('All local history cleared.')}};
+$('export').onclick=()=>{const csv='round,multiplier\\n'+rounds.map((x,i)=>`${i+1},${x}`).join('\\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='feleg-aviator-history.csv';a.click();URL.revokeObjectURL(a.href)};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

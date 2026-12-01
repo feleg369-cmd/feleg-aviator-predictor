@@ -1,0 +1,10 @@
+{
+  "name": "FELEG AVIATOR PREDICTOR",
+  "short_name": "FELEG Aviator",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#06101f",
+  "theme_color": "#071426",
+  "description": "Historical crash-game statistics dashboard",
+  "icons": []
+}
